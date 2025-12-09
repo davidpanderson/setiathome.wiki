@@ -4,6 +4,8 @@ Previously composed stories (many published on my own web site):
 
 [[forums]]
 
+[[Gray Area]] (about various VIPs that visited us)
+
 ***
 
 Scratch space:
