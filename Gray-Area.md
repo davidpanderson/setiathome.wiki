@@ -1,0 +1,13 @@
+At SETI@home's peak our tiny group, though constantly struggling to manage the project with close to zero resources, had some pretty strong geek cred and high visibility. And as such various VIPs in the computing world would appear to check in with us from time to time.
+  
+Wes Boyd (CEO of Berkeley Systems who made the flying toaster screen savers and You Don't Know Jack, and also founder of MoveOn.org) came by for lunch one day to pick our brains about how to engage more people. Anyway This was but one example of the vague interest from silicon valley, trying to tap into our popularity. Honestly we were as shocked as anybody regarding our viral success, but others wanted to know how we did it. Success in those days was measured in "hits" or "eyeballs" and we had an unexpected wealth of those.
+
+Tim O'Reilly (founder of his namesake publishing company with all the "animal" reference books regarding various open source software tools) donated many free boxes of his informative tomes, some of which I still use today. He then came around the lab for a free tour and smiled broadly upon seeing the stack of his perl-related books on my desk. As the resident perl expert, I felt a bit validated by that.
+
+Bill Woodcock (globe trotting internet ninja of Packet Clearing House fame) was instrumental in helping us route our traffic clogging the campus network by providing hardware, rack space at the Palo Alto Internet Exchange, and offering sage advice. He'd swoop in like the wind at the precise moment of greatest need, help us fight through spaghetti-like router configurations, and then disappear again.
+ 
+One day we were visited by Microsoft Technical Fellow and renowned database genius Jim Gray. We ended up having a high-level discussion about data management. He confirmed, like several other gurus, that we were doing amazing stuff given our unique use case and comically limited manpower and resources.
+
+Just over a week later there was a sad story in the local news about a man who was out sailing solo here in the San Francisco Bay, scattering his recently deceased mother's ashes near the Farallon islands. There was no bad weather, no distress calls. He, and his boat, just.. disappeared. Later on in the evening the reporters showed a picture of his face. It was Jim Gray.   
+
+"What the hell?" I thought, and also uttered out loud. Despite many efforts to find any clues as to what happened, he was never seen again and this missing persons case still remains a big mystery. I wrote a song about it called "Gray Area." 
