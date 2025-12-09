@@ -10,6 +10,8 @@ Previously composed stories (many published on my own web site, and in no partic
 
 [[maxed out]]
 
+[[fan club]]
+
 ***
 
 Scratch space:
