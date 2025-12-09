@@ -16,6 +16,8 @@ Previously composed stories (many published on my own web site, and in no partic
 
 [[lights camera action]]
 
+[[pink hair]]
+
 [[mountain view]]
 
 ***
