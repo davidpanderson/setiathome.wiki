@@ -18,6 +18,7 @@
 * people
   * Charlie Fenton, Kyle Granger, Brad Silen
   * Eric Person, Eric Heien
+  * Ron Hipschman
 
 [[Funding]]
 * Starwave
