@@ -5,3 +5,5 @@ Previously composed stories (many published on my own web site):
 ***
 
 Scratch space:
+
+[[radar blanking]]
