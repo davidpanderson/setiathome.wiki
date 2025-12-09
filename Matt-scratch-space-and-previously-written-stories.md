@@ -14,6 +14,8 @@ Previously composed stories (many published on my own web site, and in no partic
 
 [[melting servers]]
 
+[[lights camera action]]
+
 ***
 
 Scratch space:
