@@ -8,6 +8,8 @@ Previously composed stories (many published on my own web site, and in no partic
 
 [[early days of SETI@home]]
 
+[[maxed out]]
+
 ***
 
 Scratch space:
