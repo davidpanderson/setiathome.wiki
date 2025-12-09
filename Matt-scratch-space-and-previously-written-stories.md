@@ -12,6 +12,8 @@ Previously composed stories (many published on my own web site, and in no partic
 
 [[fan club]]
 
+[[melting servers]]
+
 ***
 
 Scratch space:
