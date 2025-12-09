@@ -20,6 +20,8 @@ Previously composed stories (many published on my own web site, and in no partic
 
 [[mountain view]]
 
+[[alf hack]]
+
 ***
 
 Scratch space:
