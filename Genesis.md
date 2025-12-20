@@ -13,12 +13,15 @@ It seemed to me that if you need computing power,
 instead of putting a few CPUs in a box
 it would make more sense to aggregate much larger numbers of computers
 using the Internet.
-I developed a system - Marionette - that did this, but only on Unix.
+I developed a system -
+[Marionette](https://continuum-hypothesis.com/papers/ADA620734.pdf) -
+that did this, but only on Unix systems.
 
 David Gedye, from Australia, was a graduate student in the department.
 He was a TA in a class I taught, and we became friends.
 After getting his Masters,
-he moved to Seattle and worked for a Microsoft spinoff called Starwave.
+he moved to Seattle and worked for a Microsoft spinoff called
+[Starwave](https://en.wikipedia.org/wiki/Starwave).
 
 In January 1995 he called me, very excited,
 with an idea so big it he wanted to convey it in person.
@@ -41,14 +44,16 @@ This had two advantages:
 * A big fraction of the public is interested SETI,
 so hopefully we could get a lot of them to run the screensaver.
 
-Dave had contacted Woody Sullivan,
+Dave had contacted [Woody Sullivan](https://en.wikipedia.org/wiki/Woodruff_T._Sullivan_III),
 and astronomy professor at Univ. of Washington who was interested in SETI.
 Woody liked the idea, and directed him to
-Dan Werthimer, at the UC Berkeley Space Sciences Lab (SSL).
+[Dan Werthimer](https://en.wikipedia.org/wiki/Dan_Werthimer),
+at the UC Berkeley Space Sciences Lab (SSL).
 
 Dan had been doing radio SETI for many years.
 He designs analog and digital electronics,
-and had built a series of instruments - SERENDIP 1, 2, etc. -
+and had built a series of instruments -
+[SERENDIP 1, 2, etc.](https://en.wikipedia.org/wiki/SERENDIP) -
 that compute the frequency spectrum of radio waves.
 He had deployed this at the Arecibo radio telescope,
 operating in 'commensal' mode:
@@ -66,7 +71,7 @@ which at that time was the world's largest radio telescope.
 
 Dave had come up with the name 'SETI@home' for the project.
 There were some misgivings about this -
-I think there was a company called '@Home' -
+I think there was a tech company called '@Home' -
 but we couldn't think of anything better, so it stuck.
 
 Dave and I realized that this way of computing might
@@ -84,7 +89,8 @@ During the rest of 1995 we had several meetings
 to discuss the viability and technical details of SETI@home.
 These were in Berkeley.
 I think Woody joined for a couple of them.
-At some point I think Eric Korpela -
+At some point
+[Eric Korpela](https://en.wikipedia.org/wiki/Eric_Korpela) -
 an astrophysicist at SSL - joined us.
 
 At that time, the typical home computer ran Windows,
@@ -142,8 +148,7 @@ So we decided to move forward with the project.
 
 But doing so would require resources of various sorts -
 mostly software development.
-At that point (1996 or so) I was working
-at a startup (Tunes.com);
+At that point (1996 or so) I was working at a doomed startup (Tunes.com);
 Dan and Eric were working on various projects at SSL.
 We all had some free time to work on SETI@home.
 But almost all home computers were Windows or Macintosh,
