@@ -54,19 +54,21 @@ Dan had been doing radio SETI for many years.
 He designs analog and digital electronics,
 and had built a series of instruments -
 [SERENDIP 1, 2, etc.](https://en.wikipedia.org/wiki/SERENDIP) -
-that compute the frequency spectrum of radio waves.
-He had deployed this at the Arecibo radio telescope,
+that compute the frequency spectrum of radio waves,
+in real time, at the telescope.
+He had installed SERENDIP at the
+[Arecibo radio telescope](https://en.wikipedia.org/wiki/Arecibo_Telescope),
 operating in 'commensal' mode:
-other projects controlled the pointing of the telescope,
+other astronomy projects controlled the pointing of the telescope,
 but his instruments operated continuously,
-analyzing signals from a 'beam' (small disk)
-that moved unpredictably over the sky.
+analyzing signals from a 'beam' (the small disk that the telescope sees)
+that moves unpredictably over the sky.
 The result was a sort of 'sky survey': over time,
-these beams covered almost the entire sky visible to the telescope.
+the beam covered almost the entire sky visible to the telescope.
 
 So Dan was a key asset: with a bit of work, he could build
 the electronics for recording data in the form we'd need,
-and we could operate this at Arecibo,
+and with his help we could operate this at Arecibo,
 which at that time was the world's largest radio telescope.
 
 Dave had come up with the name 'SETI@home' for the project.
