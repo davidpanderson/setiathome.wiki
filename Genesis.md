@@ -1,26 +1,152 @@
 [DPA]
 
-I taught in the UC Berkeley Computer Science Dept. from 1985 to 1992.
-David Gedye, from Australia, was a graduate student there.
+I was on the faculty of the UC Berkeley Computer Science Dept.
+from 1985 to 1992.
+I was interested in operating systems and software in general.
+Back then people were excited about 'shared-memory multiprocessors' -
+computers with more than one CPU
+(these days, of course, all computers have many CPUs).
+
+The Internet was getting started around then.
+It let any computer communicate with any other computer.
+It seemed to me that if you need computing power,
+instead of putting a few CPUs in a box
+it would make more sense to aggregate much larger numbers of computers
+using the Internet.
+I developed a system - Marionette - that did this, but only on Unix.
+
+David Gedye, from Australia, was a graduate student in the department.
 He was a TA in a class I taught, and we became friends.
-He moved to Seattle and worked for a Microsoft spinoff called Starwave.
+After getting his Masters,
+he moved to Seattle and worked for a Microsoft spinoff called Starwave.
 
 In January 1995 he called me, very excited,
 with an idea so big it he wanted to convey it in person.
-So he flew down to Berkeley and we went for a walk.
+So he flew down to Berkeley and we went for a hike.
 
 The idea was: use lots of home computers to do scientific computing.
 People would download a screensaver-type program.
 When their computer was idle, the program would run and,
-in addition to showing graphics, would do some kind of scientific calculation.
+in addition to showing graphics,
+would do scientific calculations of some sort.
 
 Even back then, scientists in a lot of areas were doing large-scale computing.
 Dave had thought about possible areas, and one had jumped out: radio SETI.
-That is, analyzing digitized radio signals from space, looking for signals
-not known to occur in nature, and therefore possibly coming from another civilization.
+That is, analyzing digitized radio signals from space,
+looking for signals not known to occur in nature,
+and therefore possibly coming from another civilization.
 This had two advantages:
 
 * It could use lots of computing power.
-* A big fraction of the public is excited by SETI, so maybe
-we could get a lot of them to run the screensaver.
----
+* A big fraction of the public is interested SETI,
+so hopefully we could get a lot of them to run the screensaver.
+
+Dave had contacted Woody Sullivan,
+and astronomy professor at Univ. of Washington who was interested in SETI.
+Woody liked the idea, and directed him to
+Dan Werthimer, at the UC Berkeley Space Sciences Lab (SSL).
+
+Dan had been doing radio SETI for many years.
+He designs analog and digital electronics,
+and had built a series of instruments - SERENDIP 1, 2, etc. -
+that compute the frequency spectrum of radio waves.
+He had deployed this at the Arecibo radio telescope,
+operating in 'commensal' mode:
+other projects controlled the pointing of the telescope,
+but his instruments operated continuously,
+analyzing signals from a 'beam' (small disk)
+that moved unpredictably over the sky.
+The result was a sort of 'sky survey': over time,
+these beams covered almost the entire sky visible to the telescope.
+
+So Dan was a key asset: with a bit of work, he could build
+the electronics for recording data in the form we'd need,
+and we could operate this at Arecibo,
+which at that time was the world's largest radio telescope.
+
+Dave had come up with the name 'SETI@home' for the project.
+There were some misgivings about this -
+I think there was a company called '@Home' -
+but we couldn't think of anything better, so it stuck.
+
+Dave and I realized that this way of computing might
+be useful not just in SETI but in lots of science areas -
+anything involving lots of independent jobs
+whose memory and disk space requirements would fit on
+and average home computer.
+We made plans for an organization called 'Big Science'
+that would do this.
+I sketched an architecture (whose detail I forget) on some big pieces of paper.
+We registered the domain name 'bigscience.com' for a year.
+But we didn't pursue this.
+
+During the rest of 1995 we had several meetings
+to discuss the viability and technical details of SETI@home.
+These were in Berkeley.
+I think Woody joined for a couple of them.
+At some point I think Eric Korpela -
+an astrophysicist at SSL - joined us.
+
+At that time, the typical home computer ran Windows,
+had a Pentium processor that did a few MFLOPS,
+had about 16MB of RAM,
+and had a few 100MB of disk space,
+and was connected to the Internet by a 64kbit/sec modem connection.
+We needed to design things so that a job
+would involve no more than a few minutes of network usage
+(file download and upload)
+and would finish in a reasonable amount of time - a day or so.
+Jobs would also have to fit in memory and on disk.
+
+Given these constraints, we had to figure out if the project made sense -
+i.e. if we could accomplish scientific goals that
+weren't feasible with existing technology such as SERENDIP.
+We had no interest in doing some kind of PR gimmick.
+
+The first decision was to limit our frequency coverage,
+namely to a 2.5MHz band centered at the 1.42 GHz hydrogen line.
+This would be wide enough to include any plausible Doppler shift
+(due to rotation/orbit motions of the transmitter and receiver)
+assuming ET was transmitting around 1.42 GHz.
+
+We'd sample this band with 1-bit resolution.
+Then we'd divide the data in two dimensions: frequency and time.
+We'd divide it into overlapping 107-second intervals
+(long enough to include the features of interest)
+and we'd split the 2.5MHz band into 256 10KHz sub-bands
+(wide enough to handle most Doppler drift over 107 seconds).
+
+The resulting data chunks - we called them 'workunits' - were about 350KB.
+It would take less than a minute to download at 64Kb/sec.
+
+We discussed how we'd analyze this data in the
+client (the screensaver program).
+The first idea was to use a lot of frequency resolutions (DFT lengths)
+ranging from 1221 Hz down to 0.07 Hz.
+Compared to instruments like SERENDIP -
+with a single resolution, typically around 1 Hz -
+this would give up better sensitivity both
+to long narrowband signals and to short pulses.
+
+We did a crude calculation of how long this analysis would take
+on a Pentium,
+and the results were encouraging:
+it would take a few hours,
+and if we got 50,000 volunteers running the program full time,
+we'd be able to keep up with the data stream
+if we recorded full time at Arecibo.
+
+The bottom line: with reasonable assumptions,
+everything would work and we'd be able to make a scientific contribution.
+So we decided to move forward with the project.
+
+But doing so would require resources of various sorts -
+mostly software development.
+At that point (1996 or so) I was working
+at a startup (Tunes.com);
+Dan and Eric were working on various projects at SSL.
+We all had some free time to work on SETI@home.
+But almost all home computers were Windows or Macintosh,
+and we had little experience developing on these platforms.
+We'd need to hire a couple of people.
+And that would take money.
