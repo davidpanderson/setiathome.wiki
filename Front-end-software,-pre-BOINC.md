@@ -66,8 +66,7 @@ making a big data-driven web site using C++, fast CGI, and Informix,
 so we decided to use these for S@h.
 
 I wrote a database schema with tables for things like user accounts,
-computers, workunits, and results,
-as well as a C++ interface.
+computers, workunits, and results, as well as a C++ interface.
 I wrote a 'scheduler' that communicated with clients,
 and some C++ programs providing web interfaces.
 It was clunky but it worked.
@@ -88,13 +87,13 @@ Also around that time Dan got his friend Ron Hipschmann
 (who worked at the Exploratorium, developing science museum exhibits)
 to make a set of web pages explaining the ideas behind radio SETI.
 
-## HORSE
+## ISME
 
 Somewhat related to S@h:
 I'd visited Arecibo a couple of times, and seen the little science museum there,
 and I got the idea for an interactive museum exhibit illustrating radio SETI concepts
 in a game-like way.
-I called this HORSE (hands-on radio SETI exhibit).
+I called this ISME (interactice SETI museum exhibit).
 
 The idea: you see a star map with a couple hundred stars of various brightness.
 Most of the stars produce pink noise (black-body radiation).
@@ -104,14 +103,17 @@ that you can move around with the mouse or track ball.
 You hear (through speakers) the sounds of the stars in the beam,
 weighted appropriately.
 
-Your goal: find as many ET signals as you can in 1 minute.
+The goal: find as many ET signals as you can in 1 minute.
 
-I implemented this in HTML and Javascript, which was getting started around then,
-and had the ability to create and play audio waveforms.
+I implemented this in HTML, Javascript, and Java,
+which had the ability to create and play audio waveforms.
 
 It all worked and (I think) was pretty cool, and educational.
 I wanted to install it, kiosk-style, at Arecibo,
 or the Exploratorium, or maybe the Lawrence Hall of Science,
 but this never happened.
 I demoed it for Jill Tarter at SSL,
-but she dismissed it on the grounds that the beam was too big or some other nonsense.
+but she dismissed it on the grounds that the beam
+was too big or some other nonsense.
+
+Web browsers no longer support Java so ISME won't work anymore.
