@@ -64,6 +64,8 @@ not just on their computers but on the full range of volunteer machines.
 At that point (1998) I was working at Tunes.com,
 making a big data-driven web site using C++, fast CGI, and Informix,
 so we decided to use these for S@h.
+Informix was commercial, but I guess they had a version
+that was free for non-profit use.
 
 I wrote a database schema with tables for things like user accounts,
 computers, workunits, and results, as well as a C++ interface.
