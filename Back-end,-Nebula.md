@@ -17,18 +17,15 @@ immediately discarded everything I wrote.
 
 So I needed to find something to do.
 There was one obvious possibility: finish SETI@home.
-The front end was still churning away,
-processing more data, further enlarging the already-bloated
-Informix science database.
+The front end was still churning away, processing more data,
+further enlarging the already-bloated Informix science database.
 But we had no back end, and no plans for how to make one.
 We'd given up on NTPKR.
 
-For years, I'd been preoccupied with BOINC
-and hadn't thought much about S@h.
+For years, I'd been preoccupied with BOINC and hadn't thought much about S@h.
 When I finally did so, I was disturbed.
 For years we'd been telling the ~1M volunteers that we were searching for ET.
-They believed us,
-and they contributed in lots of ways:
+They believed us, and they contributed in lots of ways:
 running S@h, paying the higher electric bills,
 developing GPU versions of the client, and lots of other things.
 
@@ -46,8 +43,8 @@ at the situation, at myself, at all of us.
 I guess it was understandable.
 Keeping the front end going was a lot of work.
 Everyone was busy; we were all working non-S@h stuff too.
-Time went by.
 There were no deadlines.
+Time went by.
 Donations kept dribbling in.
 Inertia is a powerful thing.
 

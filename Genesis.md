@@ -18,9 +18,9 @@ I developed a system -
 that did this, but only on Unix systems.
 
 David Gedye, from Australia, was a graduate student in the department.
-He was a TA in a class I taught, and we became friends.
-After getting his Masters,
-he moved to Seattle and worked for a Microsoft spinoff called
+He TA'd in a class I taught, and we became friends.
+He got his Masters, and eventually
+moved to Seattle and worked for a Microsoft spinoff called
 [Starwave](https://en.wikipedia.org/wiki/Starwave).
 
 In January 1995 he called me, very excited,
@@ -30,7 +30,7 @@ So he flew down to Berkeley and we went for a hike.
 The idea was: use lots of home computers to do scientific computing.
 People would download a screensaver-type program.
 When their computer was idle, the program would run and,
-in addition to showing graphics,
+in addition to showing screensaver graphics,
 would do scientific calculations of some sort.
 
 Even back then, scientists in a lot of areas were doing large-scale computing.
@@ -38,14 +38,14 @@ Dave had thought about possible areas, and one had jumped out: radio SETI.
 That is, analyzing digitized radio signals from space,
 looking for signals not known to occur in nature,
 and therefore possibly coming from another civilization.
-This had two advantages:
+This area had two advantages:
 
 * It could use lots of computing power.
 * A big fraction of the public is interested SETI,
 so hopefully we could get a lot of them to run the screensaver.
 
-Dave had contacted [Woody Sullivan](https://en.wikipedia.org/wiki/Woodruff_T._Sullivan_III),
-and astronomy professor at Univ. of Washington who was interested in SETI.
+Dave contacted [Woody Sullivan](https://en.wikipedia.org/wiki/Woodruff_T._Sullivan_III),
+an astronomy professor at Univ. of Washington who was interested in SETI.
 Woody liked the idea, and directed him to
 [Dan Werthimer](https://en.wikipedia.org/wiki/Dan_Werthimer),
 at the UC Berkeley Space Sciences Lab (SSL).
@@ -58,7 +58,7 @@ that compute the frequency spectrum of radio waves,
 in real time, at the telescope.
 He had installed SERENDIP at the
 [Arecibo radio telescope](https://en.wikipedia.org/wiki/Arecibo_Telescope),
-operating in 'commensal' mode:
+operating 'commensally':
 other astronomy projects controlled the pointing of the telescope,
 but his instruments operated continuously,
 analyzing signals from a 'beam' (the small disk that the telescope sees)
@@ -66,7 +66,7 @@ that moves unpredictably over the sky.
 The result was a sort of 'sky survey': over time,
 the beam covered almost the entire sky visible to the telescope.
 
-So Dan was a key asset: with a bit of work, he could build
+So Dan was a key asset: he could build
 the electronics for recording data in the form we'd need,
 and with his help we could operate this at Arecibo,
 which at that time was the world's largest radio telescope.
@@ -81,25 +81,26 @@ be useful not just in SETI but in lots of science areas -
 anything involving lots of independent jobs
 whose memory and disk space requirements would fit on
 and average home computer.
-We made plans for an organization called 'Big Science'
-that would do this.
-I sketched an architecture (whose detail I forget) on some big pieces of paper.
+We envisioned an organization called 'Big Science' that would do this.
+I sketched an architecture (whose details I forget) on some big pieces of paper.
 We registered the domain name 'bigscience.com' for a year.
 But we didn't pursue this.
 
-During the rest of 1995 we had several meetings
+During the rest of 1995 we had several meetings in Berkeley
 to discuss the viability and technical details of SETI@home.
-These were in Berkeley.
-I think Woody joined for a couple of them.
+I think Woody joined us for a couple of them.
 At some point
 [Eric Korpela](https://en.wikipedia.org/wiki/Eric_Korpela) -
-an astrophysicist at SSL - joined us.
+an astrophysicist at SSL,
+and an expert in statistics and signal processing -
+joined the fledgling project.
 
-At that time, the typical home computer ran Windows,
+At that time, a typical home computer ran Windows,
 had a Pentium processor that did a few MFLOPS,
 had about 16MB of RAM,
 and had a few 100MB of disk space,
-and was connected to the Internet by a 64kbit/sec modem connection.
+and was connected (sporadically) to the Internet
+by a 64kbit/sec modem connection.
 We needed to design things so that a job
 would involve no more than a few minutes of network usage
 (file download and upload)
@@ -111,8 +112,8 @@ i.e. if we could accomplish scientific goals that
 weren't feasible with existing technology such as SERENDIP.
 We had no interest in doing some kind of PR gimmick.
 
-The first decision was to limit our frequency coverage,
-namely to a 2.5MHz band centered at the 1.42 GHz hydrogen line.
+The first decision was to limit our frequency coverage
+to a 2.5MHz band centered at the 1.42 GHz hydrogen line.
 This would be wide enough to include any plausible Doppler shift
 (due to rotation/orbit motions of the transmitter and receiver)
 assuming ET was transmitting around 1.42 GHz.
@@ -123,7 +124,6 @@ We'd divide it into overlapping 107-second intervals
 (long enough to include the features of interest)
 and we'd split the 2.5MHz band into 256 10KHz sub-bands
 (wide enough to handle most Doppler drift over 107 seconds).
-
 The resulting data chunks - we called them 'workunits' - were about 350KB.
 It would take less than a minute to download at 64Kb/sec.
 
@@ -136,8 +136,7 @@ with a single resolution, typically around 1 Hz -
 this would give up better sensitivity both
 to long narrowband signals and to short pulses.
 
-We did a crude calculation of how long this analysis would take
-on a Pentium,
+We did a crude calculation of how long this analysis would take on a Pentium,
 and the results were encouraging:
 it would take a few hours,
 and if we got 50,000 volunteers running the program full time,
@@ -145,7 +144,7 @@ we'd be able to keep up with the data stream
 if we recorded full time at Arecibo.
 
 The bottom line: with reasonable assumptions,
-everything would work and we'd be able to make a scientific contribution.
+we'd be able to make a scientific contribution.
 So we decided to move forward with the project.
 
 But doing so would require resources of various sorts -
@@ -153,7 +152,7 @@ mostly software development.
 At that point (1996 or so) I was working at a doomed startup (Tunes.com);
 Dan and Eric were working on various projects at SSL.
 We all had some free time to work on SETI@home.
-But almost all home computers were Windows or Macintosh,
-and we had little experience developing on these platforms.
+But almost all home computers ran Windows or Macintosh,
+and none of us had much experience developing on these platforms.
 We'd need to hire a couple of people.
 And that would take money.
