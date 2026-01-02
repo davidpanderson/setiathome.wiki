@@ -52,7 +52,7 @@
 * roles, work routines, communication, meetings
 * source-code control: CVS, SVN, Git
 
-[[Relationship with the SETI community]]
+[[Relationship with other SETI projects and organizations]]
 * SETI Institute
 * Breakthrough Listen
 * FAST
@@ -71,7 +71,7 @@
 * Josh von Korff
 
 [[Back-end, pre-Nebula]]
-* NTPKR
+* NTPCKR
 
 [[Back-end, Nebula]]
 * Nebula

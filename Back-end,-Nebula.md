@@ -20,7 +20,7 @@ There was one obvious possibility: finish SETI@home.
 The front end was still churning away, processing more data,
 further enlarging the already-bloated Informix science database.
 But we had no back end, and no plans for how to make one.
-We'd given up on NTPKR.
+We'd given up on NTPCKR.
 
 For years, I'd been preoccupied with BOINC and hadn't thought much about S@h.
 When I finally did so, I was disturbed.
@@ -79,7 +79,7 @@ or throw it out and try something new.
 This cycle might repeat scores or hundreds of times.
 
 The length of the cycle is critical.
-NTPRK would have taken years to do a single run.
+NTPCKR would have taken years to do a single run.
 After a few cycles we'd all be dead.
 
 In some cases you can do only a small part of the processing
@@ -88,19 +88,18 @@ But in general you have to do the whole thing.
 
 So Nebula had an ambitious goal:
 do the entire back-end processing in one day.
-We didn't quite achieve this; we got it down to maybe 2.5 days.
-But this was fast enough that we could iterate on the algorithms many times.
+We almost achieved this; we got it down to about 2.5 days.
+This was fast enough that we could iterate on the algorithms many times.
 
 ## Blog
 
-Another thing I decided early on:
-I wanted the development of Nebula to be visible to the public.
+I decided early on to make
+the development of Nebula visible to the public.
 So I maintained a blog, as a S@h message board.
 Every few weeks, or whenever we'd made some progress, I'd write an article.
 These were technical; I didn't dumb anything down.
 In part they were for my own benefit:
-to organize my thoughts, and explain the factors that
-went into our decisions.
+to organize my thoughts, and record the factors that went into our decisions.
 
 A lot of S@h users read the blog;
 most of the entries had thousands of views.
@@ -117,7 +116,7 @@ disappointed that a lot of their computing was wasted.
 
 ## Getting started
 
-I started with the NTPKR code.
+I started with the NTPCKR code.
 It had some code that might be useful:
 RFI removal and a bit of candidate-finding stuff.
 I wanted to adapt this code rather then rewrite it.
@@ -125,16 +124,16 @@ I wanted to adapt this code rather then rewrite it.
 Eric had developed a system that took an SQL schema
 and auto-generated C++ code to parse DB rows into C++ objects,
 and to convert these to and from XML.
-He used this in NTPKR.
-I ran NTPKR with a profiler and found that there was major overhead
+He used this in NTPCKR.
+I ran NTPCKR with a profiler and found that there was major overhead
 related to nested C++ classes: lots of constructors and destructors.
 
-In the NTPKR code, each C++ file included a 'master include file'
+In the NTPCKR code, each C++ file included a 'master include file'
 that included everything under the sun.
 This meant that everything depended on everything else,
-including (for example) Informix stuff.
+including (for example) Informix.
 
-My plan was to transform NTPKR into 'NTPKR Lite',
+My plan was to transform NTPCKR into 'NTPCKR Lite',
 which would produce the same results but would
 
 * get its data from flat files rather than Informix;
@@ -143,9 +142,9 @@ which would produce the same results but would
 each C++ file included only the .h files that it actually needed.
 
 I think this was a good approach.
-It took me a couple of months to develop NTPKR Lite.
-It was pretty hard; the NTPKR code was big and complex,
-and modifying it was like doing brain surgery.
+It took me a couple of months to develop NTPCKR Lite.
+It was pretty hard; the NTPCKR code was big and complex,
+and modifying it was like doing delicate brain surgery.
 In the end, I had code with the right architecture for moving forward,
 and for which I had confidence in its correctness.
 
@@ -155,10 +154,10 @@ At the start of S@h we had decided to stored detections (spikes etc.),
 along with everything else, in the Informix DB.
 This was, in retrospect, a mistake.
 Managing the giant DB was a headache.
-DB reads and writes were slow; that was the main bottleneck in NTPKR.
+DB reads and writes were slow; that was the main bottleneck in NTPCKR.
 
 So in Nebula, I decided to move all the data out of the DB and into
-(Unix flat) files.
+(Unix, flat) files.
 That way I could customize data access and make it as fast as possible.
 
 Nebula needs to access detections in two ways:
@@ -212,12 +211,12 @@ and can find a detection's beam number with
 
 ## Back-end computing
 
-Nebula was going to need a lot of computing power, and a lot of storage.
+Nebula was going to need lots of computing power and lots of storage.
 Using volunteer computing was out of the question - there was too much data,
 and the turnaround time would be too long.
 
 At first I looked at Amazon Web Services (AWS).
-This costs money, but they gave academic projects a $5K credit.
+This cost money, but they gave academic projects a $5K credit.
 There were two problems with AWS.
 First, it was a pain in the ass to use.
 Second, an undergrad who was helping me hardwired our Amazon key
@@ -230,37 +229,102 @@ I briefly looked at this, but it cost money too - even more than AWS.
 I looked around some more.
 There were some clusters I could potentially use at other universities,
 via Globus (Grid software).
-UC had some IT people assigned to help you do stuff like this.
+UC had some IT people to help you do stuff like this.
 I went there, and they tried to set up my Globus 'credentials'.
 After an hour they hadn't succeeded.
 It seemed that Globus was an arcane, Kafka-esque quagmire.
 
-I told all this to Bruce Allen, who runs the Max Planck
-gravitational-physics institute in Hanover, and who created Einstein@home.
-Turns out he also created a big (4000 node) cluster called Atlas.
-He immediately offered to let me use Atlas for Nebula,
+I told all this to Bruce Allen;
+he's the directory of the Max Planck gravitational-physics institute in Hanover,
+he created Einstein@home, and contributed a lot to BOINC.
+Turns out he created a big (~4000 node) cluster called Atlas
+at the Hanover institute.
+He offered to let me use Atlas for Nebula,
 on the condition that his name be on the resulting papers.
 This solved all my problems.
 Atlas was exactly what I needed for Nebula, and it was extremely easy to use.
 
 ## Birdies
 
+The S@h back end needed to do two things:
+
+* Identify and remove RFI (detections with man-made sources).
+* From the clean detections, identify and rank 'signal candidates'.
+
+We had a vague idea of algorithms to do each of these,
+but we had no way to evaluate the algorithms,
+so we didn't know how well they worked,
+or how to improve them.
+
+For example, the RFI algorithms needed to remove RFI.
+But equally importantly, they needed to NOT remove
+things that were not RFI - like ET signals.
+How could we check this, without having any actual ET signals?
+
+There was a similar problem with candidate-finding.
+We wanted to find - and give high ranks to - signals that
+might be barely above the noise floor,
+and might wobble around in frequency due to Doppler drift.
+How could we verify that our algorithms actually did this?
+
+I proposed an approach that would let us do both things:
+create artificial ET signals, or 'birdies'.
+This is a common technique in signal-analysis systems:
+inject a simple signal (like a sine wave) and make sure
+the systems detects it, at the right frequency.
+
+We could have added birdies in our time-domain data,
+but this would have been hard;
+ET signals would not be sine waves.
+They'd vary in frequency in complex ways,
+and they'd get louder and softer as the beams passes over them.
+And we'd have to run the data through the splitter and the client.
+
+Instead, we injected birdies at a higher level:
+I wrote a program that took a birdie
+(described by its sky position, power, bandwidth,
+and the orbital/rotational parameters of its transmitter),
+found the time periods when one of the Arecibo beams was
+close to the position, and generated a list of spikes
+that would have resulted from the birdie signal.
+(We only did this for spikes;
+we could have modeled pulsing signals etc.
+but we didn't get around to it).
+
+My program was simplistic.
+Eric wrote a much more accurate (and complex) version
+that modeled in detail how the client worked,
+and lots of other factors.
+This was a big job; it took him several months.
+But I think it was crucial to get it right.
+
+We were able to generate thousands of birdies,
+covering the entire space of plausible signal parameters.
+This finally gave us a tool for working on algorithms:
+
+* We could see what birdie spikes were flagged as RFI,
+and adjust the algorithms to reduce this to expected levels.
+* We could see which birdies resulted in high-ranked signal candidates,
+and adjust the algorithm to detect more of them.
+
+In addition, birdies let use estimate the
+'candidate sensitivity' of our entire system (more on this below).
+
 ## R-trees
 
-A common situation in Nebula: you have a large number N of detections -
+A common situation in Nebula: we have a large number N of detections -
 maybe a million or so.
-You need to find the subset of these that lie in
+We need to find the subset of these that lie in
 particular ranges of time and frequency.
 The number of these, M, is typically much smaller, like maybe 10.
 
-You could scan through the entire set; that would take O(N) time.
+We could scan through the entire set; that would take O(N) time.
 And we have to do this for each of the N detections.
 Too slow.
 
-When I ran into this, I figured there must be an algorithm
+When I ran into this situation, I figured there must be an algorithm
 that would find the subset way faster, like O(M) rather than O(N).
-And there was.
-It was called R-trees.
+And there was; it was called R-trees.
 There were a few implementations of R-trees.
 I used the one from the Boost library.
 
@@ -269,20 +333,37 @@ and it would have taken me a long time to implement them myself.
 So hats off to Boost.
 
 However, there was (I think) a bug in the Boost implementation:
-when the number of items in the R-tree exceeded some limit,
-all of a sudden the performance plummeted.
+when the number of items in an R-tree exceeded some limit
+(like 10 million), all of a sudden the performance plummeted.
 I was able to work around this by, for example in RFI code,
 dividing the detections by frequency
-and using 2000 (slightly overlapping) R-trees instead of one big one.
+and using a few thousand (slightly overlapping) R-trees instead of one big one.
 
 ## Visualizations
 
-It was immediately clear that we needed visualizations
-of both the input to 
+It was clear that we needed visualizations
+of both the inputs and outputs of our algorithms.
 
-## A period of productivity
+The main visualization was the waterfall plot,
+which shows the detections (color-coded by type)
+in a given time/frequency rectangle.
+It was also important to show beam motion during the interval;
+we came up with a way of showing this with another plot on the side.
+This was our basic tool for understanding RFI.
 
-In 2018 the basics of Nebula were in place.
+I wrote this in PHP, using gnuplot to make the graphs.
+The interface let you zoom or translate in either dimension.
+
+I created other visualizations for showing the sky positions
+of detections in a signal disk,
+showing the distribution of signals over time,
+and various other things.
+With the sorted/indexed data storage, it was all pretty easy.
+Whatever Dan or Eric wanted, I'd implement it.
+
+## A golden era of productivity
+
+By 2018 the basics of Nebula were in place.
 I had moved the S@h data to Atlas.
 The basic parts of Nebula were working.
 I could do Nebula run and ship the results
@@ -292,9 +373,9 @@ Eric and Dan could look at the waterfall plots
 and evaluate the results,
 e.g. find RFI that our algorithms had missed.
 
-This ushered in a period of rapid (and for me very enjoyable) progress.
+This ushered in a period of consistent (and for me very enjoyable) progress.
 We had a weekly meeting in Campbell Hall - Tuesdays at 2? I forget.
-We had a big screen for looking at graphs and web pages,
+We had a big monitor for looking at graphs and web pages,
 and a white board for drawing diagrams.
 
 For the first time in a while, we were making real progress.
@@ -309,15 +390,10 @@ Nebula was very well-structured and malleable.
 I'd do another Nebula run, maybe do some debugging, then another run.
 
 By the next meeting there would be more results to look at and discuss.
-Some things worked and some things didn't.
+Some things worked, some things didn't.
 We kept marching forward.
 The algorithms kept improving.
 We shifted from RFI removal to candidate finding.
-
-At some point Eric realized that my initial code for generating
-birdie spikes was unrealistically simple.
-He made a long detour to get this right; it took about 6 months.
-But this was critically important to getting valid results.
 
 ## Candidate scoring
 
@@ -326,21 +402,21 @@ But this was critically important to getting valid results.
 I designed Nebula to be flexible and easy to debug.
 It consists of a bunch of separate programs,
 each which does something specific.
-Two of these (RFI removal and candidate-finding in a pixel)
+They run in a pipeline (see below).
+Two of these programs (RFI removal and candidate-finding in a pixel)
 are pretty big; the rest are small.
 
 But Nebula was still hard to debug.
 This was partly due to the length of the debug cycle.
-It might take several hours from making a change to seeing the results.
+It could take several hours from making a change to seeing the results.
 So my usual way of debugging - making guesses, trying stuff quickly -
 didn't work well.
-I needed to be more careful,
-and spend more time staring at the code.
+I needed to be more careful, and spend more time staring at the code.
 
 Another challenge was that C++ isn't memory-safe.
 You can write buggy code that trashes your own data structures
-or the malloc pool.
-C++ won't give you compile-time error messages.
+or the malloc pool,
+and C++ won't give you compile-time warnings.
 Your program will crash mysteriously, generally in a completely different
 part of the code from where the bug is.
 
@@ -349,14 +425,87 @@ Something like taking the address of a local (stack) variable.
 Tracking this down was extremely difficult;
 Basically I turned off parts of Nebula until the crash disappeared;
 each attempt took an hour or two.
-Overall it took a couple of extremely stressful days.
+Overall it took a couple of extremely stressful days to find the bug.
 
-In terms of programming language,
-there was no viable alternative to C++.
+In terms of programming language, there was no viable alternative to C++.
 These days I might learn Rust (which is memory safe) and use that instead.
 Also, these days there are AI-based tools like Copilot
 that are good at finding potential bugs.
 
 ## The Nebula pipeline
 
+A Nebula run consists of the following steps:
 
+* `digest`: flatten tape, WU group, and WU tables,
+producing binary files indexed by result ID.
+* `filter`: remove invalid and redundant detections.
+* `get_pixels`: find set of pixels containing detections of each type.
+* `pointing`: for each pixel, compute # of observations, and duration of
+longest and 2nd-longest one.
+* `birdie_digest`: create map from WU group to a result in that group.
+(used by birdie_gen; spikes are added to that result).
+* `birdie_gen`: create a set of birdies, and a corresponding set of spikes.
+* `time_sort`: time-sort real spikes plus birdie spikes
+* `time_index`: create time index
+* `zone_finder`: find RFI zones; generate bitmaps per type and DFT length
+* `remove_rfi`: remove RFI, creating .clean files
+* `make_index`: time-index the clean files
+* `pixel_sort`: create pixel-sorted detection files
+* `pixel_index`: make pixel indices for these
+* `pixels_bsort`: make a list of pixels with birdie pixels followed by random pixels
+* `score_setup`: make 64-pixel 'jobs' for candidate finding
+* `condor_submit`: run candidate finding using Condor
+* `mp_unique`: prune overlapping candidates; keep larger one
+* `score_finish`: concatenate candidate lists
+
+Then, on the UC Berkeley server:
+
+* `get_atlas_data`: copy Atlas files: birdie info, pointing, detections, zones.
+* `score_analyze`: normalize score factors; generate ranked candidate lists;
+analyze birdie rankings; generate plots
+* `sensitivity`: make graphs of % of birdies discovered as a function of power
+
+Each step takes in some files and produces other files.
+There are a lot of these files.
+To keep them straight in my own head,
+I made [a list of them](https://setiathome.berkeley.edu/nebula/files.php).
+
+Unix has a tool called `make` for situations like this.
+You can create a 'Makefile' saying which files depend on which other files,
+and how to create each file from the ones it depends on.
+When you run `make`, it looks at the modified times of all the files,
+and runs those steps whose inputs are newer than its outputs.
+
+I made a Makefile describing the Nebula pipeline.
+That made it easy, for example, to run steps one at a time,
+and not do any redundant computation.
+
+## Nebula and SERENDIP
+
+SERENDIP is a digital spectrometer that lives at the telescope,
+does DFTs with a fixed resolution (about 1 Hz) and spews out 'hits'
+with power above a noise floor.
+It does the same thing as the entire S@h front end, except:
+
+* More limited: 1 detection type (spike), 1 DFT length, no coherent integration.
+* Wider bandwidth: several 100 MHz rather than S@h's 2.5 MHz.
+
+The project had been around for decades, and the hardware had
+gone through several generations (SERENDIP 1, 2, ...).
+I believe that a rudimentary back end had been developed:
+it did RFI using only a zone algorithm,
+and candidate finding just looked for strong hits,
+not repeated hits at the same position and frequency.
+
+Dan observed that Nebula did some of the things that SERENDIP lacked.
+So I spent some time modifying Nebula so that it would work with
+SERENDIP too.
+This involved widespread changes; the pipeline was shorter.
+The larger bandwidth exposed the R-tree problem mentioned above;
+we worked around this by dividing the data into frequency bands
+and processing them separately.
+
+There were SERENDIP-based projects in China and Italy,
+and I helped them set up Nebula.
+But I don't think either group had the technical resources to
+follow through with things.
