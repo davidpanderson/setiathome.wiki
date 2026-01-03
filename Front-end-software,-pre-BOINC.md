@@ -92,17 +92,17 @@ to make a set of web pages explaining the ideas behind radio SETI.
 ## ISME
 
 Somewhat related to S@h:
-I'd visited Arecibo a couple of times, and seen the little science museum there,
-and I got the idea for an interactive museum exhibit illustrating radio SETI concepts
-in a game-like way.
-I called this ISME (interactice SETI museum exhibit).
+I'd visited Arecibo a couple of times, and seen the little science museum there.
+I got the idea for an interactive museum exhibit
+illustrating radio SETI concepts in a game-like way.
+I called this ISME (interactive SETI museum exhibit).
 
 The idea: you see a star map with a couple hundred stars of various brightness.
-Most of the stars produce pink noise (black-body radiation).
+Most of the stars produce pink noise (representing black-body radio emissions).
 A few of them produce sine waves (narrow-band ET signals).
 There's a fuzzy disk (the beam of a radio telescope)
 that you can move around with the mouse or track ball.
-You hear (through speakers) the sounds of the stars in the beam,
+You hear, through speakers, the sounds of the stars in the beam,
 weighted appropriately.
 
 The goal: find as many ET signals as you can in 1 minute.
@@ -110,12 +110,13 @@ The goal: find as many ET signals as you can in 1 minute.
 I implemented this in HTML, Javascript, and Java,
 which had the ability to create and play audio waveforms.
 
-It all worked and (I think) was pretty cool, and educational.
+It all worked and (IMHO) was pretty cool, and educational.
 I wanted to install it, kiosk-style, at Arecibo,
-or the Exploratorium, or maybe the Lawrence Hall of Science,
+or the Exploratorium, or the Lawrence Hall of Science,
 but this never happened.
-I demoed it for Jill Tarter at SSL,
-but she dismissed it on the grounds that the beam
+I demoed it for Jill Tarter at SSL;
+she dismissed, saying that the beam
 was too big or some other nonsense.
 
-Web browsers no longer support Java so ISME won't work anymore.
+Web browsers no longer support Java so ISME doesn't work anymore.
+It could be redone using HTML5 and Javascript.
