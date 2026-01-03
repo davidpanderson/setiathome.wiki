@@ -77,10 +77,9 @@ I think there was a tech company called '@Home' -
 but we couldn't think of anything better, so it stuck.
 
 Dave and I realized that this way of computing might
-be useful not just in SETI but in lots of science areas -
+be useful not just in SETI but in many science areas -
 anything involving lots of independent jobs
-whose memory and disk space requirements would fit on
-and average home computer.
+whose memory and disk space requirements would fit on an average home computer.
 We envisioned an organization called 'Big Science' that would do this.
 I sketched an architecture (whose details I forget) on some big pieces of paper.
 We registered the domain name 'bigscience.com' for a year.
@@ -98,7 +97,7 @@ joined the fledgling project.
 At that time, a typical home computer ran Windows,
 had a Pentium processor that did a few MFLOPS,
 had about 16MB of RAM,
-and had a few 100MB of disk space,
+had a few 100MB of disk space,
 and was connected (sporadically) to the Internet
 by a 64kbit/sec modem connection.
 We needed to design things so that a job
