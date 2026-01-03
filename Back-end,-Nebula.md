@@ -467,12 +467,10 @@ Whatever Dan or Eric wanted, I'd implement it.
 
 ## A golden era of productivity
 
-By 2018 the basics of Nebula were in place.
-I had moved the S@h data to Atlas.
-The basic parts of Nebula were working.
-I could do a Nebula run and ship the results
+By 2018 the basic parts of Nebula were working.
+I could do a Nebula run on Atlas and ship the results
 (e.g. the RFI-cleaned detections, and the candidates) back to UCB,
-in a day or two.
+all in a day or two.
 Eric and Dan could look at the waterfall plots
 and evaluate the results,
 e.g. find RFI that our algorithms had missed.
@@ -634,8 +632,8 @@ we had good candidate sensitivity but only in a small part of the sky.
 ## Nebula and SERENDIP
 
 SERENDIP is a digital spectrometer that lives at the telescope,
-does DFTs with a fixed resolution (about 1 Hz) and spews out 'hits'
-with power above a noise floor.
+does DFTs with a fixed resolution (about 1 Hz) in real time,
+and spews out 'hits' with power above a noise floor.
 It does the same thing as the entire S@h front end, except:
 
 * More limited: 1 detection type (spike), 1 DFT length, no coherent integration.
@@ -648,13 +646,13 @@ These had been deployed at various telescopes
 
 I believe that a rudimentary back end had been developed:
 it did RFI using only a zone algorithm,
-and candidate finding by looked for strong hits,
-not repeated hits at the same position and frequency.
+and candidate finding by looked for strong hits
+(but not repeated hits at the same position and frequency).
 
 Dan observed that Nebula did some things that SERENDIP lacked.
 So I spent some time modifying Nebula so that it would work with
 SERENDIP data too.
-This involved widespread changes; the pipeline was shorter.
+This involved small but widespread changes; the pipeline was shorter.
 The larger bandwidth exposed the R-tree problem mentioned above;
 we worked around this by dividing the data into frequency bands
 and processing them separately.
