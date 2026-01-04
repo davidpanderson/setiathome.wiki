@@ -50,7 +50,7 @@ Originally, S@h's unit of computing was the workunit.
 
 ## Server scaling
 
-## The transition to BOINC
+## Moving SETI@home to BOINC
 
 Converting the science code was pretty easy;
 we factored it out of the original client,
@@ -74,3 +74,48 @@ and to have it slowly rotate around.
 Since the science and graphics code were now in separate processes,
 we needed a way to efficiently convey data.
 I used shared memory for this.
+
+## Anonymous platform
+
+Some users were interested in getting S@h to
+run as fast as possible on their computers.
+
+PCs generally had Intel-compatible processors.
+Some of these were made by AMD.
+Intel and AMD chips had the same basic instruction set,
+but each company added some extra instructions
+to accelerating things like video decompression.
+It turned out that some of these instructions could be
+used to speed up discrete Fourier transforms,
+which were the bulk of S@h's computing.
+
+We weren't in a position to make different versions of the client
+for lots of CPU models;
+we distributed a generic version that would run anywhere.
+
+But we had made the client source code public.
+Enterprising users started building it with compiler options
+to use the features of their CPU.
+
+Also, as GPUs became widespread,
+and GPU libraries for things like DFT became available,
+users developed versions of S@h that used GPUs.
+This was a big deal: the speedup was something like 10X.
+
+From our point of view, this activity was great,
+since it gave us more computing power.
+We wanted to make it easier for users to use their own versions,
+and for us to know about them.
+
+So I added a mechanism to BOINC called 'anonymous platform'.
+Users could add their own client versions,
+and write config files describing them
+(like what GPU they used, how many CPUs, etc.).
+
+Scheduler requests included a list of these versions.
+The scheduler, instead of telling the BOINC client to use an official version,
+told it which 'anonymous platform' version to use.
+This had lots of scheduling-related advantages.
+
+To help users develop custom versions,
+we provided a 'sample workunit', together with the desired output file.
