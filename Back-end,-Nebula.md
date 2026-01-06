@@ -22,12 +22,12 @@ further enlarging the already-bloated Informix database.
 But we had no back end, and no plans for how to make one.
 NTPCKR wasn't the answer - it was too slow.
 
-For years, I'd been focused with BOINC and hadn't thought much about S@h.
+For years, I'd been focused on BOINC and hadn't thought much about S@h.
 When I finally did so, I was disturbed.
 For years we'd been telling the ~1M volunteers that we were searching for ET.
 They believed us, and they contributed in lots of ways:
 running S@h, paying the higher electric bills,
-developing GPU versions of the client, and many other things.
+developing GPU versions of the client, and many others.
 
 But we weren't really doing SETI; we were just accumulating
 a database of blips and beeps, probably all noise and RFI.
@@ -36,7 +36,7 @@ we had no way of finding it, and no plans to develop a way.
 
 And we didn't tell anyone this.
 We let people think that were patiently listening for ET,
-when in fact we weren't listening at all.
+when in fact we weren't really listening at all.
 The more I ruminated on this, the more pissed off I got:
 at the situation, at myself, at all of us.
 
@@ -48,14 +48,13 @@ Time went by.
 Donations kept dribbling in.
 Inertia is a powerful thing.
 
-An idea popped into my head:
-I would develop a back end for S@h,
+An idea popped into my head: I'd develop a back end for S@h,
 with a new architecture designed for flexibility and - above all - speed.
 It seemed like we'd need some form of cloud computing to do this,
 so I called it Nebula.
 
 I approached Dan with this idea.
-He - by tacit agreement of everyone - managed our money.
+He - by tacit agreement of everyone - managed S@h's money.
 We'd been accumulating money in the SETI@home gift fund,
 enough to pay me for a year or two.
 Dan was immediately supportive of the idea.
@@ -76,8 +75,8 @@ They're not right.
 You change a parameter, or tweak an algorithm,
 or throw it out and try something new.
 This cycle might repeat scores or hundreds of times.
-In some cases you can do only a small part of the processing
-to see what's going on.
+In some cases doing only a small part of the processing
+reveals what's going on.
 But in general you have to do the whole thing.
 
 The length of the cycle is critical.
@@ -86,17 +85,16 @@ After a few cycles we'd all be dead.
 
 So Nebula had an ambitious goal:
 do the entire back-end processing in one day.
-We almost achieved this; we got it down to about 2 days.
-This was fast enough that we could iterate on the algorithms many times.
+In the end, we almost achieved this; we got it down to about 2 days.
+This was plenty fast enough to let us iterate on the algorithms many times.
 
 ## Blog
 
-I decided early on to make
-the development of Nebula visible to the public.
+I decided early on to make the development of Nebula visible to the public.
 So I maintained
 [a blog, as a S@h message board](https://setiathome.berkeley.edu/forum_forum.php?id=1511).
 Every few weeks, or whenever we'd made some progress, I'd write an article.
-These were technical; I didn't dumb down anything.
+These were pretty technical; I didn't dumb down anything.
 In part the blog was for my own benefit:
 to organize my thoughts, and record the factors that went into our decisions.
 
@@ -117,7 +115,7 @@ disappointed that a lot of their computing was wasted.
 
 I started with the NTPCKR code.
 It had some pieces that might be useful:
-RFI removal and a bit of candidate-finding stuff.
+Zone RFI removal and a bit of candidate-finding stuff.
 I wanted to adapt this code rather then rewrite it.
 
 Eric had developed a system that took an SQL schema
@@ -145,8 +143,8 @@ I think this was a good approach.
 It took me a couple of months to develop NTPCKR Lite,
 and it was pretty hard; the NTPCKR code was big and complex,
 and modifying it was like doing delicate brain surgery.
-But in the end, I had code with the right architecture for moving forward,
-and for which I had confidence in its correctness.
+But in the end, I had a nucleus of code whose correctness I had confidence in,
+and with the right architecture for moving forward.
 
 ## Data storage
 
@@ -181,7 +179,7 @@ or in binary, which is more compact and more efficient to read and write.
 But 'sort' only works with text files, so I went with that.
 
 For the random-access case, I wrote a program that takes
-file sorted on some attribute,
+a file sorted on some attribute,
 and builds an 'index file' that maps attribute values
 to positions in the data file.
 This way I could, e.g., read all the spikes in a given pixel
@@ -198,7 +196,7 @@ The S@h DB had a hierarchy of tables:
 
 Rows in a given table contains the ID of a row in the next table up.
 To see if a result is redundant,
-you need to fetch a workunit record, then a workunit group record,
+you'd need to fetch a workunit record, then a workunit group record,
 then a tape record.
 Each of these is a (slow) DB access.
 
@@ -220,8 +218,8 @@ At first I looked at Amazon Web Services (AWS).
 This cost money, but they gave academic projects a $5K credit.
 There were two problems with AWS.
 First, it was a pain in the ass to use.
-Second, an undergrad, who was helping me, hardwired our Amazon key
-into some code that he checked into the (public) git repo.
+Second, an undergrad who was helping me hardwired our Amazon key
+into some code, and checked it into the (public) git repo.
 The next day our $5K credit was gone.
 
 UC Berkeley had its own 'private' cloud.
@@ -236,9 +234,9 @@ After an hour they hadn't succeeded;
 Globus is an arcane, Kafka-esque quagmire.
 
 I told all this to Bruce Allen;
-he's the directory of the Max Planck gravitational-physics institute in Hanover,
+he's the director of the Max Planck gravitational-physics institute in Hanover,
 he created Einstein@home, and contributed a lot to BOINC.
-Turns out he created a big (~4000 node) cluster called Atlas
+Turns out he built a big (~4000 node) cluster called Atlas
 at the Hanover institute.
 He offered to let me use Atlas for Nebula,
 on the condition that his name be on the resulting papers.
@@ -275,8 +273,7 @@ that would find the subset way faster, like O(M) rather than O(N).
 And there was; it was called
 [R-trees](https://en.wikipedia.org/wiki/R-tree).
 There were a few implementations of R-trees.
-I used the one from the
-[Boost library](https://www.boost.org/).
+I used the one from the [Boost library](https://www.boost.org/).
 
 Getting Nebula to go fast would have been impossible without R-trees,
 and it would have taken me a long time to implement them myself.
@@ -328,7 +325,7 @@ To keep them straight in my own head,
 I made [a list of them](https://setiathome.berkeley.edu/nebula/files.php).
 
 Unix has a tool called `make` for situations like this.
-You can create a 'Makefile' saying which files depend on which other files,
+You can create a 'Makefile' saying which files depend on which others,
 and how to create each file from the ones it depends on.
 When you run `make`, it looks at the modified times of all the files,
 and runs those steps whose inputs are newer than its outputs.
@@ -342,8 +339,7 @@ and not do any redundant computation.
 
 I designed Nebula to be flexible and easy to debug.
 It consists of a bunch of separate programs,
-each of which does something specific.
-They run in a pipeline (see above).
+each of which does something specific (see above).
 Two of these programs (RFI removal and candidate-finding in a pixel)
 are pretty big; the rest are small.
 
@@ -356,7 +352,7 @@ I needed to be more careful, and spend more time staring at the code.
 
 Sometimes - like when using Condor - it wasn't feasible
 to use a debugger like gdb.
-Sometimes the bug mysteriously disappeared under gdb.
+And sometimes the bug mysteriously disappeared under gdb.
 I did a lot of printf() debugging.
 
 Another challenge was that C++ isn't memory-safe.
@@ -381,7 +377,7 @@ that are good at finding potential bugs.
 
 ## Birdies
 
-The S@h back end needed to do two things:
+The S@h back end had two main tasks:
 
 * Identify and remove RFI (detections with terrestrial, human-made sources).
 * From the clean detections, identify and rank 'signal candidates'.
@@ -414,7 +410,7 @@ They'd vary in frequency in complex ways,
 and they'd get louder and softer as the beams passes over them.
 And we'd have to run the data through the splitter and the client.
 
-Instead, we injected birdies at a higher level:
+Instead, we injected birdies at a higher level.
 I wrote a program that took a birdie
 (described by its sky position, power, bandwidth,
 and the orbital/rotational parameters of its transmitter),

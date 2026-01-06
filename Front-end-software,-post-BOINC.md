@@ -97,9 +97,9 @@ But we had made the client source code public.
 Enterprising users started building it with compiler options
 to use the features of their CPU.
 
-Also, as GPUs became widespread,
-and GPU libraries for things like DFT became available,
-users developed versions of S@h that used GPUs.
+Also, GPUs became widespread,
+and GPU libraries for things like DFT became available.
+Users developed versions of S@h that used GPUs.
 This was a big deal: the speedup was something like 10X.
 
 From our point of view, this activity was great,
@@ -119,3 +119,25 @@ This had lots of scheduling-related advantages.
 
 To help users develop custom versions,
 we provided a 'sample workunit', together with the desired output file.
+
+## Revisions to the S@h app
+
+From 2005 to 2020, the volunteer base shrank continuously,
+from ~250K down to maybe 40K.
+But because PC were getting faster, and there were more GPUs,
+our computing power increased.
+The rate at which we recorded data stayed the same,
+so the available computing power per WU increased.
+
+If we did nothing, users would see an increasing number of
+'not work available' messages.
+If their computer was attached only to S@h,
+it would be idle for an increasing fraction of the time.
+
+The environmentally responsible thing to do probably
+would have been to let this happen.
+But that would anger some users, and they might stop donating to S@h.
+So instead, we made a sequence of changes to the S@h app
+to use more computing power,
+mostly by increasing the number of chirp rates
+used in coherent integration.
