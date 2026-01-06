@@ -12,4 +12,8 @@ Jeff and Matt built the database and web framework so that the "best" pixels and
 
 Outside of the science, another motivating factor to push this project forward was the SETI@home Ten Year Anniversary celebration, which included planned talks by Jeff and Matt describing the NTPCkr. They succeeded in having a working prototype by then. 
 
-However, during this push it became clear that, while engaging the public in a positive new way, having human them sift through billions of signals that were mostly (frankly, all) RFI would be boring and disappointing. Even still, it would take forever before the truly good pixels became obvious. 
+However, during this push it became clear that, while engaging the public in a positive new way, having human them sift through billions of signals that were mostly (frankly, all) RFI would be boring and disappointing. Even still, it would take forever before the truly good pixels became obvious. The team continued to finish the work, but this didn't end up having much utility.
+
+Many SETI Institute scientists were the Ten Year Anniversary celebration, and they were inspired to try this themselves. After much effort and promotion they, too, learned the cons unweighed the pros. 
+
+[ insert comment here about being too ahead of the curve on "labeled data" ] 
