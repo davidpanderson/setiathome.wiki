@@ -20,7 +20,8 @@ There was one obvious possibility: finish SETI@home.
 The front end was still churning away, processing more data,
 further enlarging the already-bloated Informix database.
 But we had no back end, and no plans for how to make one.
-NTPCKR wasn't the answer - it was too slow.
+NTPCkr wasn't the answer - it was too slow,
+and we didn't know if its algorithms were correct.
 
 For years, I'd been focused on BOINC and hadn't thought much about S@h.
 When I finally did so, I was disturbed.
@@ -31,8 +32,7 @@ developing GPU versions of the client, and many others.
 
 But we weren't really doing SETI; we were just accumulating
 a database of blips and beeps, probably all noise and RFI.
-Maybe an ET signal was in there;
-we had no way of finding it, and no plans to develop a way.
+Maybe an ET signal was in there, but we had no way of finding it.
 
 And we didn't tell anyone this.
 We let people think that were patiently listening for ET,
@@ -55,14 +55,14 @@ so I called it Nebula.
 
 I approached Dan with this idea.
 He - by tacit agreement of everyone - managed S@h's money.
-We'd been accumulating money in the SETI@home gift fund,
+We'd been accumulating donations in the SETI@home 'gift fund',
 enough to pay me for a year or two.
 Dan was immediately supportive of the idea.
 I started drawing salary from the gift fund, and I got to work.
 
 ## Goals
 
-The back end involved lots of algorithms.
+A S@h back end would involve lots of algorithms.
 In some cases - like frequency-zone RFI removal for spikes -
 we had an idea of how to do it.
 But for everything else, we were pioneering.
@@ -72,7 +72,7 @@ with all the detection types, DFT lengths, chirp rates, etc.
 In situations like this, you never get it right the first time.
 You try something, run it, and look at the results.
 They're not right.
-You change a parameter, or tweak an algorithm,
+So you change a parameter, or tweak the algorithm,
 or throw it out and try something new.
 This cycle might repeat scores or hundreds of times.
 In some cases doing only a small part of the processing
@@ -80,7 +80,7 @@ reveals what's going on.
 But in general you have to do the whole thing.
 
 The length of the cycle is critical.
-NTPCKR would have taken years to do a single run.
+NTPCkr would have taken years to do a single run.
 After a few cycles we'd all be dead.
 
 So Nebula had an ambitious goal:
@@ -88,7 +88,7 @@ do the entire back-end processing in one day.
 In the end, we almost achieved this; we got it down to about 2 days.
 This was plenty fast enough to let us iterate on the algorithms many times.
 
-## Blog
+## The Nebula blog
 
 I decided early on to make the development of Nebula visible to the public.
 So I maintained
@@ -98,8 +98,7 @@ These were pretty technical; I didn't dumb down anything.
 In part the blog was for my own benefit:
 to organize my thoughts, and record the factors that went into our decisions.
 
-A lot of S@h users read the blog;
-most of the entries had thousands of views.
+A lot of S@h users read the blog; most of the entries had thousands of views.
 Users could add comments or questions.
 I generally didn't have time to reply to these,
 but there were some discussions among users.
@@ -113,7 +112,7 @@ disappointed that a lot of their computing was wasted.
 
 ## Getting started
 
-I started with the NTPCKR code.
+I started with the NTPCkr code.
 It had some pieces that might be useful:
 Zone RFI removal and a bit of candidate-finding stuff.
 I wanted to adapt this code rather then rewrite it.
@@ -121,17 +120,17 @@ I wanted to adapt this code rather then rewrite it.
 Eric had developed a system that took an SQL schema
 and auto-generated C++ code to parse DB rows into C++ objects,
 and to convert these to and from XML.
-He used this in NTPCKR.
-I ran NTPCKR with a profiler and found that there was major overhead
+He used this in NTPCkr.
+I ran NTPCkr with a profiler and found that there was major overhead
 related to nested C++ classes: lots of constructors and destructors.
 
-The NTPCKR code was highly entangled.
+The NTPCkr code was highly entangled.
 Each C++ file included a 'master include file'
 that included everything under the sun.
 This meant that everything depended on everything else,
 including (for example) Informix.
 
-My plan was to make 'NTPCKR Lite',
+My plan was to make 'NTPCkr Lite',
 which would produce the same results but would
 
 * get its data from flat files rather than Informix (see below);
@@ -140,8 +139,8 @@ which would produce the same results but would
 each C++ file included only the .h files that it actually needed.
 
 I think this was a good approach.
-It took me a couple of months to develop NTPCKR Lite,
-and it was pretty hard; the NTPCKR code was big and complex,
+It took me a couple of months to develop NTPCkr Lite,
+and it was pretty hard; the NTPCkr code was big and complex,
 and modifying it was like doing delicate brain surgery.
 But in the end, I had a nucleus of code whose correctness I had confidence in,
 and with the right architecture for moving forward.
@@ -152,7 +151,7 @@ At the start of S@h we had decided to stored detections (spikes etc.),
 along with everything else, in the Informix DB.
 This was, in retrospect, a mistake.
 Managing the giant DB was a headache.
-DB reads and writes were slow; that was the main bottleneck in NTPCKR.
+DB reads and writes were slow; that was the main bottleneck in NTPCkr.
 
 So in Nebula, I decided to move all the data out of the DB and into
 (Unix, flat) files.
@@ -217,8 +216,8 @@ and the turnaround time would be too long.
 At first I looked at Amazon Web Services (AWS).
 This cost money, but they gave academic projects a $5K credit.
 There were two problems with AWS.
-First, it was a pain in the ass to use.
-Second, an undergrad who was helping me hardwired our Amazon key
+It was a pain in the ass to use.
+Then Kevin Luoung, an undergrad who was helping me, hardwired our Amazon key
 into some code, and checked it into the (public) git repo.
 The next day our $5K credit was gone.
 
@@ -259,23 +258,24 @@ I was amazed by how well Condor worked and how easy it was to use
 ## R-trees
 
 A common situation in Nebula: we have a large number N of detections -
-maybe a million or so.
-We need to find the subset of these that lie in
+a million or so.
+We need to find subsets of these that lie in
 particular ranges of time and frequency.
-The number of these, M, is typically much smaller, like maybe 10.
+The size of a subset, M, is typically much smaller, like maybe 10.
 
-We could scan through the entire set; that would take O(N) time.
+To find a subset, we could scan through the entire set;
+that would take O(N) time.
 And we have to do this for each of the N detections.
-Too slow.
+That's O(N^2); too slow.
 
 When I ran into this situation, I figured there must be an algorithm
-that would find the subset way faster, like O(M) rather than O(N).
+that would find the subsets way faster, like O(M) rather than O(N).
 And there was; it was called
 [R-trees](https://en.wikipedia.org/wiki/R-tree).
 There were a few implementations of R-trees.
 I used the one from the [Boost library](https://www.boost.org/).
 
-Getting Nebula to go fast would have been impossible without R-trees,
+Making Nebula fast would have been impossible without R-trees,
 and it would have taken me a long time to implement them myself.
 So hats off to Boost.
 
@@ -386,9 +386,9 @@ We had a vague idea of algorithms to do each of these,
 but we had no way to evaluate the algorithms,
 so we didn't know how well they worked, or how to improve them.
 
-For example, the RFI algorithms needed to remove RFI.
-But equally importantly, they needed to NOT remove
-things that were not RFI - like ET signals.
+For example, the RFI algorithms should remove RFI.
+But equally importantly, they should NOT remove
+things that are not RFI - like ET signals.
 How could we check this, without having any actual ET signals?
 
 There was a similar problem with candidate-finding.
@@ -422,8 +422,7 @@ but we didn't get around to it).
 
 My program was overly simplistic.
 Eric wrote a much more accurate (and complex) version
-that modeled in detail how the client worked,
-and lots of other factors.
+that modeled in detail how the client worked, and lots of other factors.
 This was a big job; it took him several months.
 But I think it was crucial to get it right.
 
@@ -446,48 +445,47 @@ of both the inputs and outputs of our algorithms.
 
 The main visualization was the waterfall plot,
 which shows the detections (color-coded by type)
-in a given time/frequency rectangle.
+in a given time/frequency rectangle,
+and lets you zoom or translate in either dimension.
 It was also important to show beam motion during the interval;
 we came up with a way of showing this with another plot on the side.
-This was our basic tool for understanding RFI.
-
+Waterfall plots were our basic tool for understanding RFI.
 I wrote this in PHP, using gnuplot to make the graphs.
-The interface lets you zoom or translate in either dimension.
 
-I created other visualizations for showing the sky positions
+I created other visualizations that showed the sky positions
 of detections in a signal disk,
-showing the distribution of signals over time,
+the distribution of signals over time,
 and various other things.
+I implemented whatever Dan or Eric wanted.
 With the sorted/indexed data storage, it was all pretty easy.
-Whatever Dan or Eric wanted, I'd implement it.
 
-## A golden era of productivity
+## A Golden Era of productivity
 
-By 2018 the basic parts of Nebula were working.
+By 2018, the basic parts of Nebula were working.
 I could do a Nebula run on Atlas and ship the results
 (e.g. the RFI-cleaned detections, and the candidates) back to UCB,
 all in a day or two.
-Eric and Dan could look at the waterfall plots
-and evaluate the results,
+Eric and Dan could look at the waterfall plots and evaluate the results,
 e.g. find RFI that our algorithms had missed.
 
-This enabled a period of consistent (and for me very enjoyable) progress.
+This enabled a period of consistent progress.
 We had a weekly meeting in Campbell Hall - Tuesdays at 2? I forget.
-We had a big monitor for looking at graphs and web pages,
+There was a big computer screen for looking at graphs and web pages,
 and a white board for drawing diagrams.
 
 For the first time in a while, we were making real progress.
 There was brainstorming.
 Everyone got involved.
-It was fun.
+It was fun; I had a blast.
 
 Each meeting produced a list of changes and things to try.
 Usually it took me only a few hours to code these;
 Nebula was well-structured and malleable.
-I'd do another Nebula run, maybe do some debugging, then another run.
+I'd do a Nebula run;
+sometimes I'd need to do some debugging, then another run.
 
 By the next meeting there would be more results to look at and discuss.
-Some things worked, some things didn't.
+Some things worked, others didn't.
 We kept marching forward.
 The algorithms kept improving.
 We gradually shifted from RFI removal to candidate finding and scoring.
@@ -496,7 +494,7 @@ We gradually shifted from RFI removal to candidate finding and scoring.
 
 A signal candidate (or 'multiplet', as we called them) is
 a set of detections that plausibly come from the same (cosmic) source.
-That means that their sky position is close (i.e. within a beam width)
+That means that their sky positions are close (i.e. within a beam width)
 and their frequencies are either close (for barycentric candidates)
 or are close locally and don't change too fast globally
 (non-barycentric).
@@ -504,7 +502,7 @@ or are close locally and don't change too fast globally
 Nebula could find millions of candidates; noise produces them.
 The hard part was figuring out which ones might be an ET signal.
 
-The idea was:
+The overall plan was:
 Nebula would generate some kind of ranked list of candidates.
 Human experts (namely Dan and Eric) would manually examine these:
 e.g. looking at the waterfall plots of their detections,
@@ -524,7 +522,7 @@ the top 1000, we'd never look at it.
 Eric defined and quantified three 'score factors' for candidates;
 attributes that we'd expect ET signals to produce.
 
-* Power factor: the mean power (over the noise floor) of the detections.
+* Power factor: the mean power (as a multiple of the noise floor) of the detections.
 * Time factor: do the time intervals of the detections
 mostly cover the time that we observed the pixel?
 * Density factor: how closely grouped in position and frequency
@@ -544,21 +542,21 @@ thousand or so candidates), there were two problems:
 one of factors (I forget which) dominated.
 * There were no birdie multiplets in the top 1000.
 
-I figured there must we some way to weight the score factors
+I figured there must we a way to weight the score factors
 that would capture the true merit of a candidate,
 and would rank birdie candidates higher.
 I wrote code that used nonlinear optimization to find the optimal weights.
-A Chinese postdoc (I forget his name) tried using some
-form of machine learning for this.
+A Chinese postdoc (I forget his name) tried using machine learning for this.
 
 This turned out to be a rabbit hole.
 Given a set of birdies, my algorithm could find weights
 that ranked them highly.
 But other birdies would then be ranked even lower than before.
+The ML approach didn't work either.
 
 In the end I discarded this approach and did something simpler:
 
-* Normalize each score factor so they all had the same
+* Normalize each score factor so they all have the same
 25th and 75th percentile.
 * Look at 7 different 'score variants':
 each factor separately, each sum of 2 factors,
@@ -627,20 +625,19 @@ we had good candidate sensitivity but only in a small part of the sky.
 
 ## Nebula and SERENDIP
 
-SERENDIP is a digital spectrometer that lives at the telescope,
-does DFTs with a fixed resolution (about 1 Hz) in real time,
-and spews out 'hits' with power above a noise floor.
+SERENDIP is a digital spectrometer situated at the telescope.
+SERENDIP has been around for decades, and the hardware has
+gone through several generations (SERENDIP 1, 2, ...).
+These had been deployed at various telescopes
+(Arecibo, Parkes, Green Bank, FAST).
+The current version does DFTs with a fixed resolution (about 1 Hz) in real time,
+and outputs 'hits' with power above a noise floor.
 It does the same thing as the entire S@h front end, except:
 
 * More limited: 1 detection type (spike), 1 DFT length, no coherent integration.
 * Wider bandwidth: several 100 MHz rather than S@h's 2.5 MHz.
 
-SERENDIP had been around for decades, and the hardware had
-gone through several generations (SERENDIP 1, 2, ...).
-These had been deployed at various telescopes
-(Arecibo, Parkes, Green Bank, FAST).
-
-I believe that a rudimentary back end had been developed:
+A rudimentary back end for SERENDIP had been developed:
 it did RFI using only a zone algorithm,
 and candidate finding by looked for strong hits
 (but not repeated hits at the same position and frequency).
@@ -649,8 +646,8 @@ Dan observed that Nebula did some things that SERENDIP lacked.
 So I spent some time modifying Nebula so that it would work with
 SERENDIP data too.
 This involved small but widespread changes; the pipeline was shorter.
-The larger bandwidth exposed the R-tree problem mentioned above;
-we worked around this by dividing the data into frequency bands
+SERENDIP's larger bandwidth exposed the R-tree problem mentioned above;
+I worked around this by dividing the data into frequency bands
 and processing them separately.
 
 There were SERENDIP-based projects in China and Italy,

@@ -46,9 +46,83 @@ returned lots of validated results.
 
 ## Credit
 
-Originally, S@h's unit of computing was the workunit.
+'Credit' is a measure of how much work a computer (or user, or team) has done.
+S@h showed this in various forms on the web site:
+in particular, the 'leader boards' showing the biggest contributors.
+This created a competition that some users took very seriously.
+
+Originally, S@h's unit of credit was the workunit.
+But there was a problem with this.
+Some workunits took a lot longer than others.
+Users would 'cherry-pick' the short ones
+by downloading a bunch of workunits,
+then aborting the ones that hadn't finished after a few seconds.
+
+Furthermore, when S@h switched to BOINC there were
+lots of other projects also using it.
+Volunteers could freely move between projects,
+and they could run several at a time.
+I encouraged this;
+I wanted to BOINC to be a dynamic ecosystem,
+with lots of science projects competing for computing power.
+
+In particular, I wanted to avoid a situation where
+volunteers would 'lock in' to a particular project in
+order to preserve their position on its leader boards.
+I added features to BOINC where users and hosts had
+'cross-project IDs', and sites like BAM! could
+import credit statistics from all projects,
+and show cross-project leader boards.
+
+So we needed a notion of credit that estimated
+the amount of computation performed.
+We wanted this to have two properties:
+
+* A given job run on different processors - including GPUs -
+should get about the same credit.
+* A given processor - CPU or GPU - should produce about the same
+credit per unit time across different projects.
+
+I defined credit in terms of floating-point operations.
+The unit - a 'Cobblestone', name after Jeff -
+is defined so that a 1 GFLOPS computer running for 1 day gets 200 units.
+We measured the CPU's FP speed by running the Whetstone benchmark on it.
+
+However, it turned out to be way tricker than this,
+especially when you add GPUs.
+I developed
+[an algorithm](https://github.com/BOINC/boinc/wiki/CreditNew)
+with various dynamically determined scaling factors.
+Everyone bitched and moaned about it,
+and some BOINC projects refused to us it.
+But so far no one has proposed anything better.
 
 ## Server scaling
+
+The S@h server had to do lots of stuff:
+split data, accept network connections from client
+(sometimes 100s per second) and send them jobs,
+upload and download files, serve web pages, and so on.
+And there was an Informix database behind all of this.
+
+When our user base soared to ~1M, we had to scramble to
+get the server to work fast enough:
+adding new computers, rewriting software, etc.
+
+I had lofty ambitions for BOINC;
+I wanted it to handle projects with 10M users or more.
+I designed the server architecture accordingly.
+Its various functions were divided into programs
+that could run on separate computers:
+work generator, transitioner, scheduler, validator, assimilator,
+file upload handler, and so on.
+Those that dealt with jobs - like the transitioner -
+could be further subdivided across N computers,
+based on the ID of the job database record.
+
+All this came in handy for S@h,
+though it left us with a computer zoo that
+was hard to administer.
 
 ## Moving SETI@home to BOINC
 
@@ -61,8 +135,8 @@ This was tricky because we realized - as did other projects -
 that different processor types or libraries could produce
 slightly different but equally valid results for a given job.
 Eric figured out appropriate tolerance factors.
-Fortunately (unlike e.g. molecular simulations) the
-
+Fortunately (unlike e.g. molecular simulations) the S@h calculation
+is numerically stable, so the variations are bounded.
 
 I took the opportunity to update the graphics.
 The basic idea stayed the same:
