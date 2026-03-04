@@ -20,35 +20,18 @@ that did this, but only on Unix systems.
 David Gedye, from Australia, was a graduate student in the department.
 He TA'd in a class I taught, and we became friends.
 He got his Masters, and eventually
-moved to Seattle and worked for a Microsoft spinoff called
+moved to Seattle and worked for a Paul Allen startup called
 [Starwave](https://en.wikipedia.org/wiki/Starwave).
 
 In January 1995 he called me, very excited,
 with an idea so big it he wanted to convey it in person.
 So he flew down to Berkeley and we went for a hike.
 
-The idea was: use lots of home computers to do scientific computing.
-People would download a screensaver-type program.
-When their computer was idle, the program would run and,
-in addition to showing screensaver graphics,
-would do scientific calculations of some sort.
+As David tells it, the idea kicked off after ruminating about the moon landing, which had had its 25th anniversary the year before. He was just old enough to remember as an 8-year-old having a sense that everyone around the world was paying attention and rooting for those three astronauts in their flimsy capsule. The moon landing was truly a species-unifying event, and he wondered whether we would ever see another like it. Thoughts like this naturally lead one to SETI, and because he had recently been working on an online product where home computers connected over dial-up to network servers, he wondered whether there could be any way for home computers to be involved in SETI. Even then, he imagined a geeky screensaver, where people could proudly show others that they were helping to look for aliens. Who wouldn't want to put their spare computer time to that?
 
-Even back then, scientists in a lot of areas were doing large-scale computing.
-Dave had thought about possible areas, and one had jumped out: radio SETI.
-That is, analyzing digitized radio signals from space,
-looking for signals not known to occur in nature,
-and therefore possibly coming from another civilization.
-This area had two advantages:
+But would it be scientifically legitimate? It seemed unlikely. With download speeds as they were (about 3kB/s on a 28.8 "fast" modem), getting even 1MB of data down to each PC would have required 5-8 minutes of dedicated modem time on connections that were often intermittent. So, could any legitimate SETI science be done on even smaller slices of data? For that question, he went to the radio SETI expert at the University of Washington, [Woody Sullivan](https://en.wikipedia.org/wiki/Woodruff_T._Sullivan_III). Woody was the ideal first collaborator on this idea: He did some back of the envelope calculations and concluded that yes, as little as 1/4 MB of radio telescope data could be profitably analyzed to find signs of radio frequency transmissions originating outside the earth. Many details would have to be worked out, but this was the kind of project that could get some real science done. And according to Woody, [Dan Werthimer](https://en.wikipedia.org/wiki/Dan_Werthimer),
+at the UC Berkeley Space Sciences Lab (SSL) was the guy to talk to about this.
 
-* It could use lots of computing power.
-* A big fraction of the public is interested SETI,
-so hopefully we could get a lot of them to run the screensaver.
-
-Dave contacted [Woody Sullivan](https://en.wikipedia.org/wiki/Woodruff_T._Sullivan_III),
-an astronomy professor at Univ. of Washington who was interested in SETI.
-Woody liked the idea, and directed him to
-[Dan Werthimer](https://en.wikipedia.org/wiki/Dan_Werthimer),
-at the UC Berkeley Space Sciences Lab (SSL).
 
 Dan had been doing radio SETI for many years.
 He designs analog and digital electronics,
@@ -71,7 +54,7 @@ the electronics for recording data in the form we'd need,
 and with his help we could operate this at Arecibo,
 which at that time was the world's largest radio telescope.
 
-Dave had come up with the name 'SETI@home' for the project.
+Dave Gedye had come up with the name 'SETI@home' for the project.
 There were some misgivings about this -
 I think there was a tech company called '@Home' -
 but we couldn't think of anything better, so it stuck.
@@ -99,7 +82,7 @@ had a Pentium processor that did a few MFLOPS,
 had about 16MB of RAM,
 had a few 100MB of disk space,
 and was connected (sporadically) to the Internet
-by a 64kbit/sec modem connection.
+by a 28.8kbit/sec modem connection.
 We needed to design things so that a job
 would involve no more than a few minutes of network usage
 (file download and upload)
