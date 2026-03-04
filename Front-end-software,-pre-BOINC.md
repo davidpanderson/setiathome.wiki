@@ -1,6 +1,9 @@
+---
 [DPA]
 
-Note: by 'front end' we mean both the ciient and server.
+Note: by 'front end' I mean everything that produced
+detections (spikes etc.):
+data recorder, splitter, client, server, database.
 
 ## Client
 
@@ -10,11 +13,11 @@ and exit on mouse or keyboard input.
 But I think it could configured to run all the time,
 and the Unix versions could run in 'headless' mode, with no GUI.
 
-So the client had 4 parts:
+Logically, the client had 4 functions:
 
-* Connecting over the Internet with the server,
+* Connecting over the Internet to the server,
 to upload result files and download workunits.
-* The logic for starting and stopping.
+* Start and stop in response to user input.
 * The graphics.
 * Data analysis.
 
@@ -35,17 +38,17 @@ I wrote code to create HTTP headers; I don't think Curl existed yet.
 
 I also wrote the graphics.
 I wanted this to show an accurate picture of what the data analysis was doing.
-So it showed a 3D-looking picture of the power/freq/time arrays,
+So it showed a pseudo-3D picture of the power/freq/time arrays,
 a graph that showed Gaussian and pulse fitting,
 and textual information about the best detections found so far.
 
-I had been watching some Star Trek Next Generation,
+I had been watching Star Trek Next Generation,
 and I copied the graphic design of the Enterprise bridge displays,
 with rounded dividers and a purple-ish color scheme.
 
 I developed the graphics on Windows, using a graphics library
 (I forget which one)
-with MacOS and Unix/X11 versions.
+that had MacOS and Unix/X11 versions.
 This was my first experience with Windows, and Visual Studio.
 It went pretty well; I like doing graphics programming.
 
@@ -62,7 +65,7 @@ not just on their computers but on the full range of volunteer machines.
 ## Server
 
 At that point (1998) I was working at Tunes.com,
-making a big data-driven web site using C++, fast CGI, and Informix,
+making a data-driven web site using C++, fast CGI, and Informix,
 so we decided to use these for S@h.
 Informix was commercial, but I guess they had a version
 that was free for non-profit use.
@@ -70,15 +73,16 @@ that was free for non-profit use.
 I wrote a database schema with tables for things like user accounts,
 computers, workunits, and results, as well as a C++ interface.
 I wrote a 'scheduler' that communicated with clients,
-and some C++ programs providing web interfaces.
+and some C++ programs providing web interfaces for volunteers
+and admins (us).
 It was clunky but it worked.
 
 When we launched in May 1999 we quickly ran into performance problems,
 due to the scheduler's DB accesses.
 Eric quickly modified the architecture so that a 'feeder' program
-read WUs from the DB (lots of them, in a single query)
-and stored them in a shared-memory segment;
-the scheduler mapped this segment and got WUs from it, no DB access needed.
+reads WUs from the DB (lots of them, in a single query)
+and stores them in a shared-memory segment;
+the scheduler maps this segment and gets WUs from it, no DB access needed.
 
 In 2000 (?) we hired Eric Person to work on the web site and add some
 community-oriented features like leaderboards and forums.
@@ -106,6 +110,7 @@ You hear, through speakers, the sounds of the stars in the beam,
 weighted appropriately.
 
 The goal: find as many ET signals as you can in 1 minute.
+It's sort of like a radio SETI sky survey.
 
 I implemented this in HTML, Javascript, and Java,
 which had the ability to create and play audio waveforms.
@@ -114,9 +119,10 @@ It all worked and (IMHO) was pretty cool, and educational.
 I wanted to install it, kiosk-style, at Arecibo,
 or the Exploratorium, or the Lawrence Hall of Science,
 but this never happened.
-I demoed it for Jill Tarter at SSL;
-she dismissed, saying that the beam
-was too big or some other nonsense.
+I gave a demo for Jill Tarter at SSL;
+she dismissed it, saying that the beam was too big or some other nonsense.
 
 Web browsers no longer support Java so ISME doesn't work anymore.
 It could be redone using HTML5 and Javascript.
+
+---

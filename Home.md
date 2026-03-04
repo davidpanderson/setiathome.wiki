@@ -71,7 +71,7 @@
 * Josh von Korff
 
 [[Back-end, pre-Nebula]]
-* NTPCKR
+* NTPCkr
 
 [[Back-end, Nebula]]
 * Nebula
