@@ -1,3 +1,5 @@
+## Dave Gedye's idea
+
 [Anderson]
 
 I was on the faculty of the UC Berkeley Computer Science Dept.
@@ -29,11 +31,31 @@ So he flew down to Berkeley and we went for a hike.
 
 [Gedye]
 
-As David tells it, the idea kicked off after ruminating about the moon landing, which had had its 25th anniversary the year before. He was just old enough to remember as an 8-year-old having a sense that everyone around the world was paying attention and rooting for those three astronauts in their flimsy capsule. The moon landing was truly a species-unifying event, and he wondered whether we would ever see another like it. Thoughts like this naturally lead one to SETI, and because he had recently been working on an online product where home computers connected over dial-up to network servers, he wondered whether there could be any way for home computers to be involved in SETI. Even then, he imagined a geeky screensaver, where people could proudly show others that they were helping to look for aliens. Who wouldn't want to put their spare computer time to that?
+The idea kicked off after ruminating about the moon landing, which had had its 25th anniversary the year before.
+I was just old enough to remember as an 8-year-old having a sense that everyone around the world was paying attention and rooting for those three astronauts in their flimsy capsule.
+The moon landing was truly a species-unifying event, and I wondered whether we would ever see another like it.
+Thoughts like this naturally lead one to SETI,
+and because I had recently been working on an online product where home computers connected over dial-up to network servers,
+I wondered whether there could be any way for home computers to be involved in SETI.
+Even then, I imagined a geeky screensaver,
+where people could proudly show others that they were helping to look for aliens.
+Who wouldn't want to put their spare computer time to that?
 
-But would it be scientifically legitimate? It seemed unlikely. With download speeds as they were (about 3kB/s on a 28.8 "fast" modem), getting even 1MB of data down to each PC would have required 5-8 minutes of dedicated modem time on connections that were often intermittent. So, could any legitimate SETI science be done on even smaller slices of data? For that question, he went to the radio SETI expert at the University of Washington, [Woody Sullivan](https://en.wikipedia.org/wiki/Woodruff_T._Sullivan_III). Woody was the ideal first collaborator on this idea: He did some back of the envelope calculations and concluded that yes, as little as 1/4 MB of radio telescope data could be profitably analyzed to find signs of radio frequency transmissions originating outside the earth. Many details would have to be worked out, but this was the kind of project that could get some real science done. And according to Woody, [Dan Werthimer](https://en.wikipedia.org/wiki/Dan_Werthimer),
+But would it be scientifically legitimate? It seemed unlikely.
+With download speeds as they were (about 3kB/s on a 28.8 "fast" modem),
+getting even 1MB of data down to each PC would have required 5-8 minutes of dedicated modem time on connections that were often intermittent.
+So, could any legitimate SETI science be done on even smaller slices of data?
+For that question, I went to the radio SETI expert at the University of Washington,
+[Woody Sullivan](https://en.wikipedia.org/wiki/Woodruff_T._Sullivan_III).
+Woody was the ideal first collaborator on this idea:
+he did some back of the envelope calculations and concluded that yes,
+as little as 1/4 MB of radio telescope data could be profitably analyzed
+to find signs of radio frequency transmissions originating outside the earth.
+Many details would have to be worked out,
+but this was the kind of project that could get some real science done.
+And according to Woody,
+[Dan Werthimer](https://en.wikipedia.org/wiki/Dan_Werthimer),
 at the UC Berkeley Space Sciences Lab (SSL) was the guy to talk to about this.
-
 
 [Anderson]
 
@@ -123,8 +145,7 @@ this would give up better sensitivity both
 to long narrowband signals and to short pulses.
 
 We did a crude calculation of how long this analysis would take on a Pentium,
-and the results were encouraging:
-it would take a few hours,
+and the results were encouraging: it would take a few hours,
 and if we got 50,000 volunteers running the program full time,
 we'd be able to keep up with the data stream
 if we recorded full time at Arecibo.

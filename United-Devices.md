@@ -1,6 +1,5 @@
----
-[DPA]
-In early 2000 S@h had a problem: the client was monolithic,
+[Anderson]
+In early 2000, S@h had a problem: the client was monolithic,
 so each time we wanted to change the data analysis code,
 we had to release a new client version,
 and volunteers had to manually download and install it.
@@ -57,4 +56,3 @@ it gave me more practice writing volunteer computing software.
 S@h Classic was my first try, UD was my second try,
 and BOINC was my third try; and third time is supposedly a charm.
 
----
