@@ -9,11 +9,9 @@ each one told in the first person and signed by its author.
 -- David Anderson
 
 [[Genesis]]
-* Dave Gedye idea
-* Big Science
-* Woody Sullivan
-* feasibility study
-* formation of team
+* The idea
+* Feasibility
+* The team
 
 [[Data acquisition, transmission, and storage]]
 * Arecibo, SERENDIP, data recorder
