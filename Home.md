@@ -1,1 +1,1 @@
-[[The-history-of-SETI@home]].
+[[The history of SETI@home]].
