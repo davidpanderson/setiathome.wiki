@@ -1,3 +1,12 @@
+In my view, SETI@home was a significant chapter in the history of science,
+and its story is interesting.
+So in Jan 2026 I convened the core team - me, Matt Lebofsky, Jeff Cobb, Eric Korpela, Dan Werthimer -
+and proposed that we jointly write this story down.
+Each of us has unique knowledge and perspective,
+so we decided to structure it as a bunch of essays,
+each one told in the first person and signed by its author.
+
+-- David Anderson
 
 [[Genesis]]
 * Dave Gedye idea
