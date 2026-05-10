@@ -1,7 +1,7 @@
 In my view, SETI@home was a significant chapter in the history of science,
 and its story is interesting.
 So in Jan 2026 I convened the core team - me, Matt Lebofsky, Jeff Cobb, Eric Korpela, Dan Werthimer -
-and proposed that we jointly write this story down.
+and proposed that we jointly write down the story.
 Each of us has unique knowledge and perspective,
 so we decided to structure it as a bunch of essays,
 each one told in the first person and signed by its author.
@@ -44,10 +44,11 @@ each one told in the first person and signed by its author.
 * server complex
 * closet, then data center
 * SSL link saturation, packet clearing house
+* The Alf hack
 
 [[Systems: software]]
+* United Devices
 * Informix problems; Bob Bankay
-* The Alf hack
 
 [[Publicity]]
 * TV, newspapers, newsweek
@@ -69,9 +70,6 @@ each one told in the first person and signed by its author.
 * Breakthrough Listen
 * FAST
 
-[[United Devices]]
-* lawsuit
-
 [[Front-end software, post-BOINC]]
 * BOINC
 * new graphics
@@ -86,11 +84,10 @@ each one told in the first person and signed by its author.
 * NTPCkr
 
 [[Back-end, Nebula]]
-* Nebula
-* ATLAS
-* birdies
-* algorithm development and refinement
+* Birdies
+* Algorithm development
   * RFI
-  * candidate finding and scoring
+  * Candidate finding and scoring
+* ATLAS
 
 [[Re-observation]]

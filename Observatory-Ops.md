@@ -1,3 +1,0 @@
-[[ Arecibo ]]
-
-[[ Green Bank ]]

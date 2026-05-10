@@ -26,6 +26,9 @@ but we had the principle that we couldn't do this,
 since volunteers hadn't agreed to let their email addresses be
 sold to other organizations.
 
+Paramount Pictures (which I believe owned the Star Trek franchise)
+gave us some money as part of a proposed promotion that never happened.
+
 There were a few unsuccessful funding efforts.
 A guy named [Joe Firmage](https://en.wikipedia.org/wiki/Joseph_Firmage) had
 teamed up with [Ann Druyan](https://en.wikipedia.org/wiki/Ann_Druyan)
@@ -53,12 +56,12 @@ so Casper covertly supported SETI@home to some extent.
 Similarly, from 2002 to 2016 I had funding from NSF to work on BOINC,
 but spent a fair amount of time working on SETI@home.
 
-The largest source of funding was donations from volunteers.
+A large source of funding was donations from volunteers.
 With some difficulty we set up an arrangement with UCB
 so that people could make tax-deductible donations that
 would go to a SETI@home 'gift fund'.
 Every December we did a big email-based fundraising drive.
-This brought in a $30-40K or so.
+Initially this brought in about $60K; it tapered off in later years.
 
 We had to pay some people - Eric Person, Bob Bankay, Charlie Fenton,
 Matt, Jeff, a few others.

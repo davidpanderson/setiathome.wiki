@@ -1,15 +1,59 @@
-[Lebofsky]
+[Anderson]
 
-Unfortunately this was still early enough in the dot com days that a lot of the world, including all of UC Berkeley campus, didn't have any firewalls in place. Ridiculous but true! All of our servers were wide open to the entire internet, and we had to rely on the the resilience of the Solaris operating system to keep us and our data safe.
+In early 2000, S@h had a problem: the client was monolithic,
+so each time we wanted to change the data analysis code,
+we had to release a new client version,
+and volunteers had to manually download and install it.
 
-This was a nightmare as Solaris was pretty buggy and easily exploitable. I hate to complain as Sun was incredibly generous with us and donated most of the above equipment, but damn! The internet was much more like the Wild West back then. I miss those days as now the internet is big business built upon the worst anarchist, capitalist, and libertarian impulses, with all the lies that it works well, has a sustainable future in its current form, and is actually worth something. Anyway... we did our best to keep the hackers out, but we also had to trust all the other projects at the Space Sciences Laboratory - who shared our subnet - to do a comparable job.
+I don't remember if we forced them to do so
+by not accepting results from old clients.
+In any case,
+each time we released a new version, we lost a fraction of volunteers.
 
-A couple months into the project we were handling over a half million active participants. I was enjoying a day off hosting a July 4th barbecue at my house. But then I got a call from Ron, a wonderful guy who worked at the Exploratorium in SF and volunteered to write all the useful public-friendly copy on our web site. He asked if I put a picture of Alf the alien up on the SETI@home site. Umm.. no?! I ran to my computer, fired up the 56.6K modem, and then saw for myself that, sure enough, instead of our normal home page there was a Alf the puppet underneath the word "Wanted." NooooOOOOO!!
+Thus we needed a client that could automatically download
+new versions of the science logic, with no user involvement.
+Developing this was going to be a lot of work.
 
-So I split the barbecue and sped up to the lab, rushed to Dan's desk and yanked the ethernet cord out of the wall. Pretty quickly I scanned the server and found not only a clue about the source of the intrusion (an undergrad's account password was stolen), but also that the hacker left instructions embedded in the HTML about how to revert the site back to normal. Thank you, I guess, you asshole.
+I had another problem: the company I had worked for (Tunes.com) folded,
+and I was out of a job.
 
-Of course this made the news and was quite embarrassing. Even 20 years later you can google "SETI@home alf hack" and see lingering stories about it. For the record, the hacker got the password by first getting into a different project's login server and implanting a rogue ssh daemon which logged plain text passwords in a file. This student used that server as a gateway to get to our project, which is how his password got snagged.  
+A potential solution to both problems popped up later that year.
+Three guys (from Texas; formerly at Dell and Intel)
+approached me; they were doing a startup company
+to build a volunteer computing infrastructure,
+and monetize it by selling computing power.
+They wanted me to be CTO.
+They would let S@h use their infrastructure for free
+(the details were unclear; e.g. would we give them our user email addresses?).
 
-Well, live and learn. Most of our protection efforts up until then were focused on the download servers. We had all kinds of safeguards and mechanisms to prevent anybody from installing a fake SETI@home client - for example one that would wipe the user's computers clean or spread viruses - which could have been a real disaster. We even carried a beeper around to warn us immediately if checksums on any of the downloadable executables changed. So given our general lack of resources we were perhaps a bit stretched when it came to considering security for the scientifically non-critical and harmless web site, but not after that day!
+I had misgivings; to be honest,
+they were not the sharpest tools in the shed.
+But I agreed to work for them.
 
-The Space Lab did get a firewall shortly after that, in advance of the campus doing the same for the whole UC Berkeley network. And we migrated to linux once all the Sun machines died. The firewalls were immensely helpful, but as we were pushing out random astronomical data to millions of computers every day it was statistically likely that a string of numbers in our data would look like a bank account or social security # and thus all kinds of false positive alarms would go off. Ugh. We'd get panicked e-mails from users and have to put out several diplomatic fires.
+The company was initially called Ethergent,
+later changed to United Devices (UD).
+
+I pitched the idea to the S@h guys (Dan, Eric, Jeff, Matt).
+They had misgivings too, but agreed to give it a try.
+
+I wrote a basic volunteer computing infrastructure for UD.
+It borrowed some ideas from S@h, like the shared-memory job buffer.
+But it was more general:
+
+* It could dynamically download programs.
+* Jobs could have multiple input and output files.
+* It used XML for storing status and configuration.
+
+I got SETI@home working on this platform.
+But in 2002 things soured between me and UD;
+the deal with S@h was called off.
+I started working on BOINC.
+UD sued me, claiming that I had stolen
+their 'trade secrets' and used them in BOINC.
+Details are [here](https://continuum-hypothesis.com/software.php#ud).
+
+UD was a waste of time for me and S@h.
+But there was a silver lining:
+it gave me more practice writing volunteer computing software.
+S@h Classic was my first try, UD was my second try,
+and BOINC was my third try; and third time is supposedly a charm.
