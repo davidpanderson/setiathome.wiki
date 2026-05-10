@@ -47,7 +47,6 @@ each one told in the first person and signed by its author.
 * The Alf hack
 
 [[Systems: software]]
-* United Devices
 * Informix problems; Bob Bankay
 
 [[Publicity]]
@@ -71,6 +70,7 @@ each one told in the first person and signed by its author.
 * FAST
 
 [[Front-end software, post-BOINC]]
+* United Devices
 * BOINC
 * new graphics
 * replication and fuzzy validation
