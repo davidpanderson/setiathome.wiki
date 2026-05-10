@@ -2,24 +2,8 @@
 
 [Anderson]
 
-I was on the faculty of the UC Berkeley Computer Science Dept.
-from 1985 to 1992.
-I was interested in operating systems and software in general.
-Back then people were excited about 'shared-memory multiprocessors' -
-computers with more than one CPU
-(these days, of course, all computers have many CPUs).
-
-The Internet was getting started around then.
-It let any computer communicate with any other computer.
-It seemed to me that if you need computing power,
-instead of putting a few CPUs in a box
-it would make more sense to aggregate much larger numbers of computers
-using the Internet.
-In c. 1988 I developed a system -
-[Marionette](https://continuum-hypothesis.com/papers/ADA620734.pdf) -
-that did this, but only on Unix systems.
-
-David Gedye, from Australia, was a graduate student in the department.
+David Gedye, from Australia, was a graduate student in the UC Berkeley
+Computer Science department when I taught there in the late 1980s.
 He TA'd in a class I taught, and we became friends.
 He got his Masters, and eventually
 moved to Seattle and worked for a Paul Allen startup called
@@ -179,7 +163,7 @@ They'd both worked with Dan on SERENDIP.
 At some point,
 [Eric Korpela](https://en.wikipedia.org/wiki/Eric_Korpela) -
 an astrophysicist at SSL,
-and an expert in statistics and signal processing -
+and an expert in statistics, signal processing, and computing -
 joined the project.
 
 So we had a core team, and remarkably this team
@@ -187,5 +171,4 @@ worked together for over 20 years.
 We all had some free time to work on SETI@home.
 But almost all home computers ran Windows or Macintosh,
 and none of us had much experience developing on these platforms.
-We'd need to hire a couple of people.
-And that would take money.
+We'd need to hire a couple of people, and that would take money.

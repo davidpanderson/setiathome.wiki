@@ -13,6 +13,8 @@ each one told in the first person and signed by its author.
 * Feasibility
 * The team
 
+[[Our backgrounds]]
+
 [[Data acquisition, transmission, and storage]]
 * Arecibo, SERENDIP, data recorder
 * DLT
@@ -45,10 +47,12 @@ each one told in the first person and signed by its author.
 
 [[Systems: software]]
 * Informix problems; Bob Bankay
+* The Alf hack
 
 [[Publicity]]
 * TV, newspapers, newsweek
 * West Wing
+* Celebrities
 
 [[Volunteer issues]]
 * leaderboards
@@ -90,5 +94,3 @@ each one told in the first person and signed by its author.
   * candidate finding and scoring
 
 [[Re-observation]]
-
-[[Matt scratch space and previously written stories]]
